@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard | Awareness Quiz</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            background: #0b1120;
+            color: #e5e7eb;
+            font-family: Arial, sans-serif;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        h1 { color: #60a5fa; }
+
+        .panel {
+            background: #151f32;
+            border: 1px solid #334155;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 13px;
+            background: #0b1120;
+            border: 1px solid #334155;
+            color: white;
+            border-radius: 7px;
+            margin: 12px 0 25px;
+        }
+
+        .question {
+            border-bottom: 1px solid #334155;
+            padding: 20px 0;
+        }
+
+        .question p {
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .option {
+            display: block;
+            padding: 10px;
+            margin: 8px 0;
+            background: #1e293b;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        a { color: #60a5fa; }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>🛡️ PhishGuard Awareness Quiz</h1>
+    <p>Test your phishing detection knowledge.</p>
+
+    <div class="panel">
+
+        <form method="POST">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label><strong>Participant Name</strong></label>
+
+            <input type="text"
+                   name="participant_name"
+                   placeholder="Enter your name"
+                   maxlength="100"
+                   required>
+
+            {% for question in questions %}
+
+                <div class="question">
+
+                    <p>{{ loop.index }}. {{ question.question }}</p>
+
+                    {% for option in question.options %}
+
+                        <label class="option">
+                            <input type="radio"
+                                   name="q{{ loop.index0 }}"
+                                   value="{{ loop.index0 }}"
+                                   required>
+                            {{ option }}
+                        </label>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit">Submit Quiz</button>
+
+        </form>
+
+    </div>
+
+    <p><a href="{{ url_for('dashboard') }}">← Back to Dashboard</a></p>
+
+</div>
+</body>
+</html>

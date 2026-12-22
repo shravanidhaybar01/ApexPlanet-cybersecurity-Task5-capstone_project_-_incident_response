@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard | Security Exercise</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: #e5e7eb;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #60a5fa;
+        }
+
+        .email-card {
+            background: #151f32;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 28px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #78350f;
+            color: #fde68a;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .email-info {
+            border-bottom: 1px solid #334155;
+            padding-bottom: 18px;
+            margin-bottom: 20px;
+            line-height: 2;
+        }
+
+        .message {
+            line-height: 1.8;
+            color: #cbd5e1;
+        }
+
+        .warning {
+            background: #172554;
+            padding: 18px;
+            border-left: 4px solid #3b82f6;
+            border-radius: 7px;
+            margin-top: 25px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+        }
+
+        .click-btn { background: #dc8b24; }
+        .report-btn { background: #16a34a; }
+
+        .footer {
+            text-align: center;
+            color: #64748b;
+            margin-top: 25px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>🛡️ PhishGuard</h1>
+        <p>Security Awareness Simulation Exercise</p>
+    </div>
+
+    <div class="email-card">
+
+        <span class="tag">EDUCATIONAL SIMULATION</span>
+
+        <div class="email-info">
+            <p><strong>Scenario:</strong> {{ simulation.title }}</p>
+            <p><strong>Sender:</strong> Example Notification (fictional)</p>
+            <p><strong>Subject:</strong> {{ simulation.title }}</p>
+        </div>
+
+        <div class="message">
+            <p>Hello Participant,</p>
+
+            <p>{{ simulation.description }}</p>
+
+            <p>
+                This is a fictional training message.
+                Review it carefully and identify possible
+                phishing warning signs before choosing an action.
+            </p>
+
+            <p>PhishGuard Security Awareness Team</p>
+        </div>
+
+        <div class="warning">
+            <strong>Learning challenge:</strong>
+            <p>Can you identify the suspicious or unusual elements
+            in this message?</p>
+        </div>
+
+        <div class="actions">
+
+            <form method="POST"
+                  action="{{ url_for('mock_click', simulation_id=simulation.id) }}">
+
+                <input type="hidden" name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button class="click-btn" type="submit">
+                    Interact with Mock Link
+                </button>
+            </form>
+
+            <form method="POST"
+                  action="{{ url_for('report_exercise', simulation_id=simulation.id) }}">
+
+                <input type="hidden" name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button class="report-btn" type="submit">
+                    Report Suspicious Message
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        PhishGuard | Cybersecurity Awareness Training
+    </div>
+
+</div>
+</body>
+</html>

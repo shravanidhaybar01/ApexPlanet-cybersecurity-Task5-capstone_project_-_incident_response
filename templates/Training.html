@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard | Awareness Training</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            background: #0b1120;
+            color: #e5e7eb;
+            font-family: Arial, sans-serif;
+            padding: 30px 15px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        h1 { color: #60a5fa; }
+
+        .panel {
+            background: #151f32;
+            padding: 25px;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .sign {
+            background: #1e293b;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 8px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .success {
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 7px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>🛡️ PhishGuard Training Centre</h1>
+    <p>Learn how to identify and report phishing attempts.</p>
+
+    <div class="panel">
+
+        <h2>Exercise Review</h2>
+
+        <p>
+            You completed the exercise:
+            <strong>{{ simulation.title }}</strong>
+        </p>
+
+        <p class="success">
+            Your training event has been recorded.
+        </p>
+
+        <h2>5 Common Phishing Warning Signs</h2>
+
+        <div class="sign">
+            <strong>1. Urgent language</strong>
+            <p>Messages pressuring you to act immediately.</p>
+        </div>
+
+        <div class="sign">
+            <strong>2. Suspicious links</strong>
+            <p>Unexpected links or addresses that do not match the claimed sender.</p>
+        </div>
+
+        <div class="sign">
+            <strong>3. Unknown senders</strong>
+            <p>Unexpected messages from unfamiliar addresses.</p>
+        </div>
+
+        <div class="sign">
+            <strong>4. Unexpected attachments</strong>
+            <p>Files you were not expecting to receive.</p>
+        </div>
+
+        <div class="sign">
+            <strong>5. Requests for sensitive information</strong>
+            <p>Messages asking for passwords, OTPs or financial details.</p>
+        </div>
+
+        <h2>How to Stay Safe</h2>
+
+        <ul>
+            <li>Verify the sender through an independent channel.</li>
+            <li>Never share passwords or OTPs.</li>
+            <li>Check links before opening them.</li>
+            <li>Report suspicious messages to your security team.</li>
+            <li>Enable multi-factor authentication.</li>
+        </ul>
+
+        <a href="{{ url_for('quiz') }}">
+            Take Awareness Quiz →
+        </a>
+
+        <br>
+
+        <a href="{{ url_for('dashboard') }}">
+            Return to Dashboard
+        </a>
+
+    </div>
+</div>
+</body>
+</html>

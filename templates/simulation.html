@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard | Simulation Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        h1 {
+            color: #60a5fa;
+        }
+
+        .panel {
+            background: #151f32;
+            border: 1px solid #263650;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0 18px;
+            background: #0b1120;
+            border: 1px solid #334155;
+            border-radius: 7px;
+            color: white;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button, .back {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .back {
+            background: #334155;
+        }
+
+        .simulation {
+            border-bottom: 1px solid #334155;
+            padding: 18px 0;
+        }
+
+        .simulation:last-child {
+            border-bottom: none;
+        }
+
+        .simulation h3 {
+            color: #60a5fa;
+            margin-bottom: 10px;
+        }
+
+        .simulation p {
+            color: #cbd5e1;
+            margin-bottom: 12px;
+        }
+
+        .preview {
+            font-size: 14px;
+        }
+
+        .alert {
+            padding: 12px;
+            background: #164e63;
+            border-radius: 7px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>🛡️ Simulation Management</h1>
+            <p>Create and manage security awareness exercises.</p>
+        </div>
+
+        <a class="back" href="{{ url_for('dashboard') }}">
+            Back to Dashboard
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="panel">
+        <h2>Create New Simulation</h2>
+        <p>Design a safe educational scenario for participants.</p>
+
+        <form method="POST" action="{{ url_for('create_simulation') }}">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label>Simulation Title</label>
+            <input
+                type="text"
+                name="title"
+                placeholder="Example: Suspicious Delivery Notification"
+                maxlength="120"
+                required
+            >
+
+            <label>Scenario Description</label>
+            <textarea
+                name="description"
+                placeholder="Describe the educational scenario and what participants should identify..."
+                required
+            ></textarea>
+
+            <button type="submit">Create Simulation</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h2>Created Simulations</h2>
+
+        {% if simulations %}
+
+            {% for simulation in simulations %}
+
+                <div class="simulation">
+
+                    <h3>{{ simulation.title }}</h3>
+
+                    <p>{{ simulation.description }}</p>
+
+                    <p>
+                        Mock clicks: {{ simulation.clicks }}
+                        |
+                        Reports: {{ simulation.reports }}
+                    </p>
+
+                    <a class="preview"
+                       href="{{ url_for('exercise', simulation_id=simulation.id) }}">
+                        Open Exercise Preview →
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No simulations created yet.</p>
+            <p>Create your first educational scenario above.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+</body>
+</html>

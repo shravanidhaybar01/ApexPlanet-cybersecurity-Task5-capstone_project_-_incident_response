@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard | Quiz Result</title>
+
+    <style>
+        body {
+            background: #0b1120;
+            color: #e5e7eb;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px 15px;
+        }
+
+        .result {
+            max-width: 500px;
+            margin: auto;
+            background: #151f32;
+            border: 1px solid #334155;
+            border-radius: 15px;
+            padding: 40px;
+        }
+
+        h1 { color: #60a5fa; }
+
+        .score {
+            font-size: 55px;
+            font-weight: bold;
+            color: #4ade80;
+            margin: 25px;
+        }
+
+        a {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="result">
+
+        <h1>🛡️ Quiz Completed!</h1>
+
+        <p>Well done, {{ name }}!</p>
+
+        <div class="score">
+            {{ score }} / {{ total }}
+        </div>
+
+        {% if score == total %}
+            <h2>Excellent work!</h2>
+            <p>You identified all the correct answers.</p>
+        {% elif score >= 3 %}
+            <h2>Good effort!</h2>
+            <p>Keep improving your phishing detection skills.</p>
+        {% else %}
+            <h2>Keep learning!</h2>
+            <p>Review the awareness training and try again.</p>
+        {% endif %}
+
+        <a href="{{ url_for('quiz') }}">Retake Quiz</a>
+
+        <br>
+
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+    </div>
+
+</body>
+</html>
